@@ -21,11 +21,12 @@ Read README.md first. Everything in the repository in English: code, comments, d
   (internal/serve, embedded HTML/JS); unit tests; local commits only.
 - `qa-engineer` (opus) - adversarial verification of the acceptance criteria: unit tests, `--dry-run`, the installed
   app on this Mac (closes every tab it opens, never sets the default browser). PASS/FAIL.
-- `security-reviewer` (fable) - read-only review of the branch diff: argv/AppleScript injection, lost or misrouted links,
+- `security-reviewer` (opus) - read-only review of the branch diff: argv/AppleScript injection, lost or misrouted links,
   files and permissions, install scripts, leaked personal data. APPROVE / CHANGES NEEDED.
 - `tech-writer` (sonnet) - README, docs/, ADRs, archify diagrams; runs after qa PASS when documented behaviour changed
   (step 5a). Docs-only commits, never pushes.
-- Agents on fable (`architect`, `security-reviewer`): when a run fails on Fable (usage limit reached, model unavailable), the session reruns the same agent at once with the model override `opus` and the same input, and tells the user in one line that this step ran on Opus.
+- Security runs on Opus. The session asks nothing about the model before a security launch. Another model is used for a run only when the owner names it himself for that task; the launching session then passes `model` for that one run.
+- Agents on fable (`architect`; `security-reviewer` when launched on it): when a run fails on Fable (usage limit reached, model unavailable), the session reruns the same agent at once with the model override `opus` and the same input, and tells the user in one line that this step ran on Opus.
 
 ## Task flow
 Tasks are Linear issues of the personal workspace (project Portero); the key is `DEV-<n>` / `DEVOPS-<n>` (teams
