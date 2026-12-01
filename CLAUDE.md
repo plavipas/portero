@@ -25,7 +25,7 @@ Read README.md first. Everything in the repository in English: code, comments, d
   files and permissions, install scripts, leaked personal data. APPROVE / CHANGES NEEDED.
 - `tech-writer` (sonnet) - README, docs/, ADRs, archify diagrams; runs after qa PASS when documented behaviour changed
   (step 5a). Docs-only commits, never pushes.
-- Security runs on Opus by default. The brief may choose another model for the task (its last question fixes the reviewers and their models); the launching session then passes `model` for that run and asks nothing before a security launch. No brief (direct mode): Opus.
+- Security runs on Opus. The session asks nothing about the model before a security launch. Another model is used for a run only when the owner names it himself for that task; the launching session then passes `model` for that one run.
 - Agents on fable (`architect`; `security-reviewer` when launched on it): when a run fails on Fable (usage limit reached, model unavailable), the session reruns the same agent at once with the model override `opus` and the same input, and tells the user in one line that this step ran on Opus.
 
 ## Task flow
